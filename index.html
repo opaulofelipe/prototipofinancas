@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard de Gastos</title>
+
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Chart.js para o gráfico -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <main class="page">
+    <section class="hero glass">
+      <div>
+        <p class="eyebrow">Controle financeiro</p>
+        <h1>Dashboard de Gastos Mensais</h1>
+        <p class="subtitle">
+          Visualize aluguel, condomínio, luz, gás e internet a partir de uma planilha do Google Sheets.
+        </p>
+      </div>
+
+      <div class="status-card">
+        <span class="status-dot"></span>
+        <div>
+          <strong>Dados online</strong>
+          <small>Atualizados pela planilha</small>
+        </div>
+      </div>
+    </section>
+
+    <section class="controls glass" aria-label="Filtros do gráfico">
+      <label>
+        Ano
+        <select id="yearFilter">
+          <option value="all">Todos</option>
+        </select>
+      </label>
+
+      <label>
+        Mês
+        <select id="monthFilter">
+          <option value="all">Todos</option>
+        </select>
+      </label>
+
+      <label>
+        Categoria
+        <select id="categoryFilter">
+          <option value="all">Todas</option>
+          <option value="aluguel">Aluguel</option>
+          <option value="condominio">Condomínio</option>
+          <option value="luz">Luz</option>
+          <option value="gas">Gás</option>
+          <option value="internet">Internet</option>
+        </select>
+      </label>
+
+      <button id="resetButton" type="button">Limpar filtros</button>
+    </section>
+
+    <section class="summary-grid">
+      <article class="summary-card glass">
+        <span>Total filtrado</span>
+        <strong id="totalValue">R$ 0,00</strong>
+      </article>
+
+      <article class="summary-card glass">
+        <span>Média mensal</span>
+        <strong id="averageValue">R$ 0,00</strong>
+      </article>
+
+      <article class="summary-card glass">
+        <span>Maior gasto</span>
+        <strong id="highestValue">R$ 0,00</strong>
+      </article>
+    </section>
+
+    <section class="chart-panel glass">
+      <div class="chart-header">
+        <div>
+          <p class="eyebrow">Evolução</p>
+          <h2>Gastos por mês</h2>
+        </div>
+        <p id="chartInfo">Carregando dados...</p>
+      </div>
+
+      <div class="chart-wrapper">
+        <canvas id="expensesChart"></canvas>
+      </div>
+    </section>
+
+    <section class="table-panel glass">
+      <div class="chart-header">
+        <div>
+          <p class="eyebrow">Detalhamento</p>
+          <h2>Registros filtrados</h2>
+        </div>
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Mês</th>
+              <th>Ano</th>
+              <th>Aluguel</th>
+              <th>Condomínio</th>
+              <th>Luz</th>
+              <th>Gás</th>
+              <th>Internet</th>
+              <th>Total</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
